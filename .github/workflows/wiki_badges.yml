@@ -28,6 +28,6 @@ jobs:
 
       - uses: wunditta/publish-wiki-badges-action@v1
         with:
-          path: wiki                               # folder with the pages (default)
-          badges: .github/wiki_badges              # folder with all files for this function, remove this line to disable badges
+          path: docs                               # folder with the pages (default)
+          # badges: .github/wiki_badges              # folder with all files for this function, remove this line to disable badges
           force: ${{ inputs.force || false }}      # from the manual trigger; false on a push
