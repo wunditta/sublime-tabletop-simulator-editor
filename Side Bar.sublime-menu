@@ -1,5 +1,14 @@
 [
     { "caption": "-", "id": "tts-editor-side-bar" },
-    { "command": "tts_save_and_play", "args": {"files": []} },
-    { "command": "tts_save_and_play", "args": {"dirs": []} }
+    { "caption": "Save & Play All to TTS", "command": "tts_save_and_play", "args": {"dirs": []} },
+    { "caption": "Save & Play File to TTS", "command": "tts_save_and_play", "args": {"files": []} },
+    { "caption": "-" },
+    { "caption": "Execute File in TTS", "command": "tts_execute", "args": {"what": "file", "files": []} },
+    { "caption": "Highlight Script Object in TTS", "command": "tts_highlight_object", "args": {"files": []} },
+    { "caption": "Highlight Off", "command": "tts_highlight_off", "args": {"files": []} },
+    { "caption": "-" },
+    { "caption": "Read Scripts from This Save…", "command": "tts_get_from_save", "args": {"files": []} },
+    { "caption": "Write Scripts to This Save…", "command": "tts_write_to_save", "args": {"files": []} },
+    { "caption": "-" },
+    { "caption": "Rename Script Folder…", "command": "tts_rename_script_folder", "args": {"dirs": []} },
 ]

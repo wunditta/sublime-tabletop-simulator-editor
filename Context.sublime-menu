@@ -1,5 +1,14 @@
 [
     { "caption": "-", "id": "tts-editor-context" },
-    { "command": "tts_execute", "args": {"context": true} },
-    { "command": "tts_save_and_play", "args": {"mode": "current", "context": true} }
+    { "caption": "Goto Documentation", "command": "tts_goto_doc", "args": {"context": true, "inside": "Goto TTS Documentation", "outside": "Goto Documentation"} },
+    { "caption": "-" },
+    { "caption": "Execute Selection in TTS", "command": "tts_execute", "args": {"what": "selection", "context": true} },
+    { "caption": "Execute File in TTS", "command": "tts_execute", "args": {"what": "file", "context": true} },
+    { "caption": "Highlight Selection in TTS", "command": "tts_highlight", "args": {"context": true} },
+    { "caption": "Highlight Script Object in TTS", "command": "tts_highlight_object", "args": {"context": true} },
+    { "caption": "Highlight Off", "command": "tts_highlight_off", "args": {"context": true} },
+    { "caption": "-" },
+    { "caption": "Save & Play File to TTS", "command": "tts_save_and_play", "args": {"mode": "current", "context": true} },
+    { "caption": "Merge Includes", "command": "tts_merge_includes", "args": {"context": true} },
+    { "caption": "Split Includes", "command": "tts_split_includes", "args": {"context": true} },
 ]

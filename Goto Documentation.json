@@ -1,0 +1,37 @@
+{
+    // Names used by Goto Documentation (Shift+F12) to pick the online documentation when nothing was found in the
+    // Markdown files or in the project. A copy of this file in Packages/User replaces it.
+
+    // TTS API (setting goto_doc_tts_api): class name -> page of https://api.tabletopsimulator.com/; the function becomes
+    // the anchor in lower case (Wait.time -> wait/#time). A call with any other prefix is an object method (object/#...),
+    // a bare name a Global function (base/#...), except the constructors listed under "pages".
+    "tts": {
+        "classes": {
+            "wait": "wait", "ui": "ui", "json": "json", "vector": "vector", "color": "color", "physics": "physics",
+            "turns": "turns", "timer": "timer", "webrequest": "webrequest", "notes": "notes", "tables": "tables",
+            "hands": "hands", "lighting": "lighting", "grid": "grid", "music": "music", "musicplayer": "music",
+            "backgrounds": "backgrounds", "info": "info", "time": "time", "player": "player/instance",
+            "global": "object", "self": "object"
+        },
+        // bare names that are documented on a class page instead of the Global functions page
+        "pages": { "vector": "vector/", "color": "color/" }
+    },
+
+    // Lua 5.2 reference manual (setting goto_doc_lua_manual): the standard libraries and the base functions; the
+    // anchor is "pdf-" plus the full name (string.format -> #pdf-string.format, pairs -> #pdf-pairs).
+    // print is not listed on purpose: TTS replaces it with its own, documented in the TTS API.
+    "lua": {
+        "anchor": "pdf-%s",
+        "libraries": ["string", "table", "math", "os", "coroutine", "bit32"],
+        "functions": ["assert", "collectgarbage", "dofile", "error", "getmetatable", "ipairs", "load", "loadstring",
+                      "next", "pairs", "pcall", "rawequal", "rawget", "rawlen", "rawset", "require", "select",
+                      "setmetatable", "tonumber", "tostring", "type", "unpack", "xpcall"],
+        // keywords -> the manual section that describes them (the anchor is the section number)
+        "keywords": {
+            "if": "3.3.4", "then": "3.3.4", "elseif": "3.3.4", "else": "3.3.4", "while": "3.3.4", "repeat": "3.3.4",
+            "until": "3.3.4", "do": "3.3.4", "end": "3.3.4", "break": "3.3.4", "goto": "3.3.4", "return": "3.3.4",
+            "for": "3.3.5", "in": "3.3.5", "local": "3.3.7", "function": "3.4.10", "and": "3.4.4", "or": "3.4.4",
+            "not": "3.4.4", "nil": "2.1", "true": "2.1", "false": "2.1"
+        }
+    }
+}

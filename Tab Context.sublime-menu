@@ -1,0 +1,10 @@
+[
+    { "caption": "-", "id": "tts-editor-tab" },
+    { "caption": "Save & Play File to TTS", "command": "tts_save_and_play", "args": {"group": -1, "index": -1, "mode": "current", "context": true} },
+    { "caption": "Merge Includes", "command": "tts_merge_includes", "args": {"group": -1, "index": -1, "context": true} },
+    { "caption": "Split Includes", "command": "tts_split_includes", "args": {"group": -1, "index": -1, "context": true} },
+    { "caption": "-" },
+    { "caption": "Execute File in TTS", "command": "tts_execute", "args": {"group": -1, "index": -1, "what": "file", "context": true} },
+    { "caption": "Highlight Script Object in TTS", "command": "tts_highlight_object", "args": {"group": -1, "index": -1, "context": true} },
+    { "caption": "Highlight Off", "command": "tts_highlight_off", "args": {"group": -1, "index": -1, "context": true} },
+]

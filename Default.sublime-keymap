@@ -1,6 +1,37 @@
 [
-    { "keys": ["primary+alt+s"], "command": "tts_save_and_play" },
-    { "keys": ["primary+shift+alt+s"], "command": "tts_save_and_play", "args": {"mode": "folder"} },
-    { "keys": ["primary+alt+g"], "command": "tts_get_scripts" },
-    { "keys": ["primary+alt+e"], "command": "tts_execute" }
+    // All available commands are listed below, the recommended ones with a suggested key. Copy the lines you want into your user
+    // key bindings. "primary" is "Ctrl" on Windows/Linux and "Cmd" on macOS. Most bindings are restricted to the package context,
+    // i.e. for a TTS project (context "tts_project") or for a TTS script ("tts_script").
+
+    // { "keys": [""], "command": "tts_get_scripts", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_get_selected", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": ["primary+alt+s"], "command": "tts_save_and_play", "args": {"mode": "current"}, "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_save_and_play", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_save_and_play", "args": {"mode": "folder"}, "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_push_to_object", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_toggle_save_used", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_get_from_save", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_write_to_save", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_replace_url", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_update_resource_urls", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_move_resources", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_download_resources", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": ["f1"], "command": "tts_goto_doc", "context": [{ "key": "selector", "operator": "equal", "operand": "source.lua" }] },
+    // { "keys": [""], "command": "tts_merge_includes", "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_split_includes", "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": ["primary+alt+enter"], "command": "tts_execute", "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": ["primary+alt+h"], "command": "tts_highlight", "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_highlight_object", "context": [{ "key": "tts_script", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_highlight", "args": {"off": true}, "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": ["primary+alt+c"], "command": "tts_show_panel", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_toggle_revert_before", "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_listener", "args": {"action": "toggle"}, "context": [{ "key": "tts_project", "operator": "equal", "operand": true }] },
+    // { "keys": [""], "command": "tts_new_project" },
+    // { "keys": [""], "command": "tts_settings" },
+
+    // These keys are needed for the TTS console. They only work within this console and will never cause a conflict. It is
+    // recommended to not change them.
+    { "keys": ["enter"], "command": "tts_console_enter", "context": [{ "key": "setting.tts_console", "operator": "equal", "operand": true }] },
+    { "keys": ["up"], "command": "tts_console_history", "context": [{ "key": "setting.tts_console", "operator": "equal", "operand": true }] },
+    { "keys": ["down"], "command": "tts_console_history", "args": {"forward": true}, "context": [{ "key": "setting.tts_console", "operator": "equal", "operand": true }] },
 ]

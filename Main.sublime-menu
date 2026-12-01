@@ -6,87 +6,92 @@
                 "caption": "Tabletop Simulator",
                 "id": "tts-editor",
                 "children": [
-                    {
-                        "caption": "Get Lua Scripts",
-                        "command": "tts_get_scripts"
+                    {"caption": "Get All Live Scripts", "command": "tts_get_scripts"},
+                    {"caption": "Get Scripts from Selected", "command": "tts_get_selected"},
+                    {"caption": "-"},
+                    {"caption": "Save & Play Current","command": "tts_save_and_play","args": {"mode": "current"}},
+                    {"caption": "Save & Play Open","command": "tts_save_and_play"},
+                    {"caption": "Save & Play All","command": "tts_save_and_play","args": {"mode": "folder"}},
+                    {"caption": "Save & Play Current to Selected…","command": "tts_push_to_object"},
+                    {"caption": "Save Needed Files on Save & Play","command": "tts_toggle_save_used","checkbox": true},
+                    {"caption": "-"},
+                    {   "caption": "TTS Save Files",
+                        "children": [
+                            {"caption": "Read Scripts from Save File…", "command": "tts_get_from_save"},
+                            {"caption": "Write Scripts to Save File…", "command": "tts_write_to_save"},
+                            {"caption": "-"},
+                            {"caption": "Replace Resource URL…", "command": "tts_replace_url"},
+                            {"caption": "-"},
+                            {"caption": "Update Resource URLs to GitHub…", "command": "tts_update_resource_urls"},
+                            {"caption": "Move Steam Cloud to GitHub…", "command": "tts_move_resources"},
+                            {"caption": "Download from Steam Cloud…", "command": "tts_download_resources"},
+                        ]
                     },
+                    {"caption": "-"},
+                    {"caption": "Goto Documentation","command": "tts_goto_doc", "args": {"inside": "Goto TTS Documentation", "outside": "Goto Documentation"}},
+                    {"caption": "-"},
+                    {"caption": "Merge Includes","command": "tts_merge_includes"},
+                    {"caption": "Split Includes","command": "tts_split_includes"},
+                    {"caption": "-"},
+                    {"caption": "Execute Selection","command": "tts_execute","args": {"what": "selection"}},
+                    {"caption": "Execute File","command": "tts_execute","args": {"what": "file"}},
+                    {"caption": "Highlight Selection","command": "tts_highlight"},
+                    {"caption": "Highlight Off","command": "tts_highlight","args": {"off": true}},
+                    {"caption": "-"},
+                    {"command": "tts_show_panel"},
+                    {"command": "tts_listener"},
+                    {"caption": "-"},
+                    {"caption": "New Project…", "command": "tts_new_project"},
+                    {"caption": "-"},
+                    {"caption": "Settings", "command": "tts_settings"},
                     {
-                        "caption": "Save & Play",
-                        "command": "tts_save_and_play"
-                    },
-                    {
-                        "caption": "Save & Play (all scripts)",
-                        "command": "tts_save_and_play",
-                        "args": {
-                            "mode": "folder"
-                        }
-                    },
-                    {
-                        "caption": "Save & Play This File",
-                        "command": "tts_save_and_play",
-                        "args": {
-                            "mode": "current"
-                        }
-                    },
-                    {
-                        "caption": "Save Used Files on Build",
-                        "command": "tts_toggle_save_used",
-                        "checkbox": true
-                    },
-                    {
-                        "caption": "-"
-                    },
-                    {
-                        "command": "tts_execute"
-                    },
-                    {
-                        "caption": "Show TTS Output",
-                        "command": "tts_show_panel"
-                    },
-                    {
-                        "command": "tts_listener"
-                    },
-                    {
-                        "caption": "-"
-                    },
-                    {
-                        "caption": "Settings",
+                        "caption": "Key Bindings",
                         "command": "edit_settings",
                         "args": {
-                            "base_file": "${packages}/Tabletop Simulator Editor/Tabletop Simulator Editor.sublime-settings",
-                            "default": "{\n\t$0\n}\n"
+                            "base_file": "${packages}/Tabletop Simulator Editor/Default.sublime-keymap",
+                            "user_file": "${packages}/User/Default (${platform}).sublime-keymap",
+                            "default": "[\n\t$0\n]\n"
                         }
-                    }
+                    },
+                    {
+                        "caption": "Help",
+                        "command": "open_url",
+                        "args": {"url": "https://github.com/wunditta/sublime-tts-editor/wiki"}
+                    },
                 ]
             }
         ]
     },
     {
-        "caption": "Preferences",
-        "mnemonic": "n",
+        "id": "project",
+        "children": [
+            {"caption": "-"},
+            {"caption": "Save & Play Open to TTS", "command": "tts_save_and_play", "args": {"hide_outside": true}},
+            {"caption": "Save & Play All to TTS", "command": "tts_save_and_play","args": {"mode": "folder", "hide_outside": true}},
+            {"caption": "-"},
+            {"command": "tts_show_panel"},
+            {"command": "tts_listener"},
+            {"caption": "-"},
+            {"caption": "New TTS Editor Project…", "command": "tts_new_project"},
+            {"caption": "TTS Editor Settings", "command": "tts_settings", "args": {"hide_outside": true}},
+        ]
+    },
+    {
         "id": "preferences",
         "children": [
             {
-                "caption": "Package Settings",
-                "mnemonic": "P",
                 "id": "package-settings",
                 "children": [
                     {
                         "caption": "Tabletop Simulator Editor",
                         "children": [
-                            {
-                                "caption": "Settings",
-                                "command": "edit_settings",
-                                "args": {
-                                    "base_file": "${packages}/Tabletop Simulator Editor/Tabletop Simulator Editor.sublime-settings",
-                                    "default": "{\n\t$0\n}\n"
-                                }
-                            },
+                            { "caption": "Settings", "command": "tts_settings" },
                             {
                                 "caption": "Key Bindings",
                                 "command": "edit_settings",
                                 "args": {
                                     "base_file": "${packages}/Tabletop Simulator Editor/Default.sublime-keymap",
+                                    "user_file": "${packages}/User/Default (${platform}).sublime-keymap",
                                     "default": "[\n\t$0\n]\n"
                                 }
                             },
@@ -94,16 +99,19 @@
                                 "caption": "-"
                             },
                             {
-                                "caption": "README",
+                                "caption": "Help Local",
                                 "command": "open_file",
-                                "args": {
-                                    "file": "${packages}/Tabletop Simulator Editor/README.md"
-                                }
-                            }
+                                "args": {"file": "${packages}/Tabletop Simulator Editor/docs/HOME.md"}
+                            },
+                            {
+                                "caption": "Help Online",
+                                "command": "open_url",
+                                "args": {"url": "https://github.com/wunditta/sublime-tts-editor/wiki"}
+                            },
                         ]
                     }
                 ]
             }
         ]
-    }
+    },
 ]

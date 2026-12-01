@@ -1,5 +1,0 @@
-{
-    "target": "tts_save_and_play",
-    "mode": "folder",
-    "selector": "source.lua, text.xml"
-}

@@ -14,6 +14,24 @@
     // Other subfolders of the script folder are ignored for pushing to TTS.
     "objects_subfolder": "",
 
+    // The script folder as its own entry in the side bar (above the project folder), so it stands out:
+    //     false = nothing is touched
+    //     true = the entry is added and the project folder hides the script folder (folder_exclude_patterns)
+    //     "duplicate" = like above, but the project folder shows it too.
+    // This does not take effect immediately in some cases. Just restart Sublime to update.
+    // Existing entries are never moved or removed (set it to false and delete the entry yourself to undo).
+    "promote_script_folder": false,
+    // Appended to the promoted folder's name (a space in between); empty = the plain folder name.
+    "promoted_folder_badge": "\u2605",
+
+    // Where the file dialog of "Read Scripts from Save File" / "Write Scripts to Save File" starts (TTS's Saves folder).
+    // Its parent is taken as the TTS user folder: .json files below it get "Read/Write Scripts from/to This Save" in
+    // the side bar's context menu.
+    "saves_folder": "%USERPROFILE%/Documents/My Games/Tabletop Simulator/Saves",
+    // If true the TTS user folder (the parent of saves_folder) is added to the project as a top-level folder named
+    // "Tabletop Simulator", so the saves can be right-clicked. Added once; never moved or removed by the package.
+    "add_tts_folder_to_project": false,
+
     // The listener is a python program running in the background for communication with TTS.
     // It receives what TTS sends on port 39998: scripts (Get), print output, Lua errors.
     // The following values are possible:
@@ -25,32 +43,23 @@
     // Sublime). 0 = it stops as soon as nothing is expected any more (the answer to a Get is always waited for).
     "listener_grace_seconds": 30,
 
-    // TTS does not provide any means to check which file is currently open. In order to check if the correct file
-    // is loaded, into which the scripts are pushed, a unique ID is used. With this option a unique ID is added/kept
-    // in Global.-1.lua (as comment in first or last line) upon first download (in fact every download and added if not present).
-    // When pushing to TTS the IDs in the local file and in TTS are compared and if they do not match a warning
-    // dialog is shown. Confirming it will push the script and update/add the ID to Global.-1.lua.
-    // The same check runs the other way round on Get, before the downloaded scripts overwrite the project's files.
-    // If those dialogs are confirmed the overwritten scripts are saved with "-Overwritten" attached to their file names.
-    // Possible values:
-    //    true/"last": The ID line is put as last line. The ID is added upon first download (get).
-    //    "first": Like above, but the ID line is placed as first line
-    //    false: No ID is added to the file and no confirmation dialog is shown
-    // Note: An ID line is looked up first at the specified position, but found anywhere in the file (and left as is).
-    "save_id": true,
+    // Safe mode: the package keeps track of which save the project belongs to and which object a script belongs to.
+    // See README > Save Mode for more info. Possible values:
+    //    true/"last": Safe mode is enabled and the ID line is put as last line of Global.-1.lua
+    //    "first":     Like above, but as first line
+    //    false:       Safe mode disabled (not recommended)
+    // Note: the ID line is looked up first at the specified position, but found anywhere in the file (and left there).
+    "safe_mode": true,
 
-    // Save & Play from the package's menu, key bindings or command palette: if true the pushed ("used") files are saved
-    // automatically before the push, otherwise a confirmation dialog comes up. Also a checkbox in the menu
-    // ("Save Used Files on Build"). Tools > Build (Ctrl+B) pushes all scripts and follows Sublime's own
-    // "Save All on Build" instead.
+    // If true all open, unsaved files needed to be pushed to TTS are saved automatically, otherwise a confirmation dialog comes
+    // up. Note: Tools > Build (Ctrl+B) pushes all scripts and follows Sublime's own "Save All on Build" instead.
     "save_used_on_build": false,
-    // After a push TTS reloads and reports the scripts it now runs; they are compared with what was sent. If true a
-    // dialog reports scripts TTS did not take (their objects are not loose in the scene) or runs differently;
-    // the result always goes to the TTS output panel. "Don't show again" in that dialog sets this to false.
+    // After a push TTS reloads and reports the scripts it now runs; they are compared with what was sent. If true a dialog
+    // reports scripts TTS did not take (their objects are not loose in the scene) or an update failed. "Don't show again" in
+    // that dialog sets this to false. Note: the results of a Push are always shown in the TTS console.
     "report_push_result": true,
 
-    // Keep the replaced state in <script folder>/_history/<yyyy-mm-dd hh-mm-ss>/: before a push the scripts TTS runs
-    // now are fetched and saved there, before a Get the project's current script files are saved there.
+    // Keep replaced or changed files in separate folders _history/<yyyy-mm-dd hh-mm-ss> <kind> (beside project file).
     "history": false,
     // Number of history folders kept: the oldest beyond this number are deleted at the next push; null = keep everything
     "history_keep": null,
@@ -62,17 +71,74 @@
     // again that many seconds after the last line. If false, Lua errors reported by TTS (e.g. after a push, while the
     // listener still runs) are shown in a dialog instead, so they are not missed.
     "show_panel_on_output": true,
+    // Messages that are written to the panel but never bring it to the front: the tags as the panel shows them
+    // ("saved" = TTS saved the game, which it does every few minutes; others: "print", "custom", "return", "recv", ...).
+    "panel_quiet_messages": ["saved"],
 
-    // File interface for external programs (build scripts, an AI assistant, ...) while Sublime has the project open:
-    // command files dropped into <script folder>/<file_interface_folder>/outbox/ are carried out (checked once a
-    // second), the TTS output is mirrored into log.txt (see "log_folder"). The commands and the folder layout are described in the README.
+    // The path list for files to include, separated by semicolon ('-- include "file"'; see README). The "?"" is a placeholder for
+    // the named include file. Always use / even on Windows (e.g. "c:/user/../lib/?.lua"). Relative paths start at the including
+    // file's folder. A "-- includepath" line in a file replaces this list, or use "&" to insert this value
+    // instead (e.g. "../lib/?.lua; &"` will result in "../lib/?.lua; ?; ?.lua").
+    "include_paths": "?; ?.lua",
+    // Allows the merged file to be edited (true), otherwise (false) it can only be viewed
+    "include_allow_merged_edit": false,
+    // What File > Save does with a merged file:
+    //   "split":   Splits the file and saves the core and included modules with changes (ask overwrite confirmation)
+    //   "merged":  Saves the merged file as one (can be split later)
+    //   "ask":     Shows a dialog with both choices.
+    "include_save_merged_or_split": "ask",
+    // When a file is split and the included modules changed, they are automatically saved (no confirmation)
+    "include_auto_save_modules": false,
+    // A function in a module overruling the same function in an included module can be difficult to debug.
+    // Therefore the panel issues a warning if this happens. Set to false to disable the warning.
+    "include_warn_on_function_override": true,
+
+    // Goto Documentation: The selected lookup term is searched in the Markdown files in these folders, relative to the script
+    // folder (e.g. ["../framework/docs"]) or absolute. Empty: all folders of the project.
+    "goto_doc_folders": [],
+    // Instead of opening the Markdown files in Sublime they can be viewed online. Specify the base URL for a GitHub wiki or a
+    // MkDocs/Docsify site (for the latter only if the Markdown files are also stored locally). A browser page is opened with
+    // <baseurl><local file name>#<search term anchor>. Example: "https://github.com/wunditta/rubberduck-tts-framework/wiki/".
+    // You can also specify any other URL, which is called in the same way. However, since it is not possible to check if the
+    // link returned something useful the path ends here.
+    "goto_doc_online_baseurl": "",
+    // The URL of any documentation site, if nothing was found so far. %s stands for the search
+    // term (e.g. "https://example.org/docs/?q=%s"). Note: Not needed for a GitHub wiki!
+    "goto_doc_online_search": "",
+    // The URL of a Lua documentation site. If nothing was found so far a Lua standard function (string.format, table.insert,
+    // pairs, ...) is opened in the specified Lua reference manual (default: TTS runs Lua 5.2). Empty: disabled.
+    // Also see README > Goto Documentation.
+    "goto_doc_lua_manual": "https://www.lua.org/manual/5.2/manual.html",
+    // The official TTS API docu URL. If nothing was found so far the TTS docu page is opened (see README > Goto Documentation).
+    "goto_doc_tts_api": "https://api.tabletopsimulator.com/",
+    // Outside a TTS project the above settings "goto_doc_lua_manual" and "goto_doc_tts_api" can be replaced with any
+    // documentation site. If the URL has "%s" it is followed in any case, otherwise it only works for Lua functions and uses
+    // same lookup pattern (see README > Goto Documentation).
+    "goto_no_tts_doc_manual": "",
+
+    // Color of the object highlights (console "hl", Highlight commands): r, g, b (0-1), an optional fourth value is the
+    // alpha. Magenta by default.
+    "highlight_color": [1, 0, 1],
+
+    // If GitHub is used for hosting the mod resources this specifies how the versioning is done (see README > Images on GitHub):
+    //    "release": All URLs of the repository get the tag of a chosen release
+    //    "<key>":   Auto-increases a fake version, which changes the URL (e.g. <url>?v=1) and clients download the new resource. //               This is the key for the fake version (default: "v").
+    "github_resource_version": "v",
+    // The local folders of the resource repositories. No need to set this as it will asked if missing.
+    "resource_folders": {},
+
+    // File interface for external programs (build scripts, an AI assistant, ...) while Sublime has the project open: command
+    // files dropped into <file_interface_folder>/outbox/ are carried out (checked once a second; the folder is relative
+    // to the folder holding the project file, like _history), the TTS output
+    // is mirrored into log.txt (see "log_folder"). The commands and the folder layout are described in the README.
     "file_interface": false,
     "file_interface_folder": "_bridge",
-    // Write the TTS output panel's lines to <script folder>/<log_folder>/log.txt as well. The file only receives what
+    // Write the TTS output panel's lines to <log_folder>/log.txt as well. The file only receives what
     // the panel receives, so TTS output while playing needs the listener running ("first_use" or "always").
     // The file interface (below) needs the log for its answers and turns it on regardless of this setting.
     "log": false,
-    // Subfolder of the script folder for log.txt; empty = the script folder itself
+    // Folder for log.txt, relative to the folder holding the project file (inside the script folder without a project
+    // file); empty = that folder itself
     "log_folder": "",
     // Size cap in KB for log.txt: when exceeded it is renamed to log.1.txt (the previous one is replaced) and a new
     // one starts; null = never
