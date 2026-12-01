@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:                        # run only when something relevant changed
-      - "wiki/**"
+      - "docs/**"
       - ".github/workflows/wiki_badges.yml"
   workflow_dispatch:              # manual start from the Actions tab ("Run workflow")
     inputs:
