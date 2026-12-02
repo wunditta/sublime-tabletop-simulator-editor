@@ -11,22 +11,22 @@ This is the full list of available commands. Depending on context and usability 
 | | | |
 | **Save & Play Current** | Sends the active script file to TTS via the Save & Play function (only saves the scripts and UI, and restores the game to its saved state) with the new scripts.<br>TTS requires to push the Lua and UI XML for an object, otherwise the not provided part becomes empty. Therefore, always both files are pushed, regardless which one you have open.<br>Note: pushing a script for an object, which does not exist in the 3D world, is silently ignored by TTS. | TTS API
 | **Save & Play Open** | Like above, but only scripts currently open in Sublime are pushed to TTS (with their partner file) | TTS API
-| **Save & Play All** | Like above but pushes all project scripts to TTS.<br>**On history folder (side bar)**: Restores the history state (see **History**)<br>**On folder outside script folder (side bar)**: If this folder is holding a `Global.-1.lua` script it will be offered to send all files in that folder to TTS with Save & Play. | TTS API
+| **Save & Play All** | Like above but pushes all project scripts to TTS.<br>**On history folder (side bar)**: Restores the history state (see [History](#history))<br>**On folder outside script folder (side bar)**: If this folder is holding a `Global.-1.lua` script it will be offered to send all files in that folder to TTS with Save & Play. | TTS API
 | **Save & Play Current to Selected** | The script in the current view is written to the selected (by the host) object(s) in TTS. If no object is selected it is written as the **Global** script.
-| **Save Needed Files on Save & Play** | A checkbox for Save & Play to save all unsaved files, which are needed to push, automatically. | Sublime
+| **Save Used Files on Save & Play** | A checkbox for Save & Play to save all unsaved files, which are needed to push, automatically. | Sublime
 | | | |
-| **Read Scripts from Save File…** | Reads all scripts directly from a TTS save file. This also covers objects in containers and TTS does not need to run. See **Read/Write from Save Files**. | Local
-| **Write Scripts to Save File…** | Writes all scripts directly to a TTS save file. See **Read/Write from Save Files**. | Local
+| **Read Scripts from Save File…** | Reads all scripts directly from a TTS save file. This also covers objects in containers and TTS does not need to run. See [Read/Write from Save Files](#readwrite-from-save-files). | Local
+| **Write Scripts to Save File…** | Writes all scripts directly to a TTS save file. See [Read/Write from Save Files](#readwrite-from-save-files). | Local
 | **Replace Resource URL…** | Replaces an URL (image, model, ...) everywhere in a save file. The old URL can be picked from the ones of a selected object in TTS, or is pasted; the new URL is prefilled with clipboard. | Local
-| **Update Resource URLs…** | Updates the resource URLs in a save file to GitHub (either replaces Steam cloud URLs or updates GitHub URLs if the files changed). See **Images on GitHub** below. | Local
-| **Move Resources to GitHub…** | Downloads the Steam cloud files of a save file into the local folder of an image repository and points the URLs in the save to the repo. See **Images on GitHub** below. | Local
+| **Update Resource URLs…** | Updates the resource URLs in a save file to GitHub or a web server (either replaces Steam cloud URLs or updates GitHub/web server URLs if the files changed). See [Images on GitHub](#images-on-github) below. | Local
+| **Move Resources to GitHub…** | Downloads the Steam cloud files of a save file into the local folder of an image repository and points the URLs in the save to the repo. See [Images on GitHub](#images-on-github) below. | Local
 | **Download from Steam Cloud…** | Just downloads the Steam cloud files of a save file into a local folder.
 | | | |
-| **Merge Includes**<br>**Split Includes** | Inserts referenced files into the script or splits a merged file into its parts. See "Include" below. | Local
+| **Merge Includes**<br>**Split Includes** | Inserts referenced files into the script or splits a merged file into its parts. See [Includes: Merge & Split](#includes-merge--split) below. | Local
 | | | |
-| **Goto Documentation** | Opens the documentation of a function from own markdown/TTS/Lua. See "Goto Documentation" below. | -
-| **Execute Selection**<br>**Execute File** | Directly executes code in TTS. See **Execute & Highlight** below for details. | TTS API
-| **Highlight Selection** | Evaluates the selection or the word under the cursor and highlights every object. See **Highli | TTS API
+| **Goto Documentation** | Opens the documentation of a function from own markdown/TTS/Lua. See [Goto Documentation](#goto-documentation) below. | -
+| **Execute Selection**<br>**Execute File** | Directly executes code in TTS. See [Execute & Highlight](#execute--highlight) below for details. | TTS API
+| **Highlight Selection** | Evaluates the selection or the word under the cursor and highlights every object. See [Execute & Highlight](#execute--highlight) | TTS API
 | **Highlight Script's Object** | Exclusive to object scripts to highlight the parent object for the script. | TTS API
 | | | |
 | **Show / Hide TTS Console**  | the panel with print output, Lua errors and status lines, and the console input line. With `"show_panel_on_output": false` the panel stays in the background and Lua errors reported by TTS come up in a dialog instead. | Sublime
@@ -36,7 +36,7 @@ This is the full list of available commands. Depending on context and usability 
 | **Rename Script Folder…**<br>*(script folder in side bar)* | Renames the script folder and updates all project accordingly. Do not use Sublime's "Rename…". | Sublime
 | **Settings** | Within a project three columns are shown (defaults, user/package settings, project settings); see "Usage" for more info. | Sublime
 
-**Accessing Commands**
+### Accessing Commands
 
 * **Tools > Tabletop Simulator >**: The main menu for the package with most commands.
 * **Projects**: Important commands related to the project are also in the Projects menu.
@@ -85,7 +85,7 @@ This function offers multiple sources to get documentation for a certain functio
 
 ### Your Own Markdown Documentation
 
-**How the Search Works**
+#### How Search Works
 
 The search term is looked up in any markdown file in the project folder, or within the `"goto_doc_folders"` in the following order:
 1. If the search term is equal to a heading (again only the last part after  `.` or `:` is compared) it jumps to this heading (see example: search term "Example A" would directly go to the heading in a local file or to the heading anchor `#example-a` in an online view)
@@ -110,14 +110,14 @@ The search term is looked up in any markdown file in the project folder, or with
 ...
 ```
 
-**Viewing Markdown Online**
+#### Viewing Markdown Online
 
 * To view the Markdown files nicely rendered in a browser, you need to upload the local files to a GitHub wiki, or your own web server with MkDocs or Docsify installe. Then set the corresponding base URL (without the page name, e.g. `https://github.com/<owner>/<repo>/wiki/`) in `"goto_doc_online_baseurl"`.
 * You also need the markdown files inside the project folder, as at first the search is first performed in the local files as described above. But instead of showing the Markdown file in Sublime, the corresponding page is opened in a browser. The URL is built as `<baseurl>/<markdown file name>#<anchor>` (when the search term was found the markdown name and anchor are known).
 * Third-party GitHub Wikis: If the base URL is a GitHub wiki, the Markdown files are downloaded automatically to make this work.
 * If you want to have links between your documents which work with GitHub and other services then you can use a variety of GitHub actions to turn Markdown files of a repo into the GitHub wiki, which also manipulate the links so that they work on GitHub (e.g. you write `doc.md#anchor`, which becomes `../doc#anchor`). For example [publish-wiki-badges-action](https://github.com/wunditta/publish-wiki-badges-action) from the same author.
 
-**Syntax**
+#### Syntax
 
 * **Heading Anchors**: In GitHub, MkDocs, Docsify, and others each heading is also an anchor to which you can link. The anchor is all lower case, punctuations removed and spaces replaced with hyphens, e.g. the anchor for `# This! is a Heading` is `this-is-a-heading`.
 * **Manual Anchors**: The most compatible form of an anchor is `<a id="anchor"></a>`.
@@ -138,7 +138,7 @@ This is a generic function and works on any Lua file (e.g. also object scripts).
 * Local or global variables are inserted unaltered. Since an included module is inserted above the calling module the same logic applies to them as for functions: a variable or function nearer to the core file (or in the core file) wins over one further down.
 * If the included file has a sister XML file (i.e. same name) it is appended to the root file's XML pendant (or created if none exists). If for example in `Global.-1.lua` the module `dialogs.lua` is included, which itself includes `core.lue`, and there is also a `core.xml` then it is appended to `Global.-1.xml` (or it is created).
 
-**Syntax**
+### Syntax
 
 Put these commands at the beginning of the script file.
 
@@ -158,7 +158,7 @@ Put these commands at the beginning of the script file.
     * To join both parameters write `&` where you want the value of `include_paths` to be inserted, usually at the end (e.g. `--includepath "../mylib/?.lua; &"` will result in `../mylib/?.lua; ?; ?.lua"; ../lib/?.lua`).
 * **`include`**: Specify the name of the file to be included. If this contains a path the same rules apply as above (i.e. paths are always relative to the including file).
 
-**Merge Format**
+### Merging
 
 * An included file has the following marker/comment lines before and after. This allows to distinguish between the core code and the included codes and makes it even possible to edit any code in core or includes safely.
 * The comments contain the file name as given in the "include" and store the relative path to the core file’s location (or full path if necessary).
@@ -198,7 +198,7 @@ An outcommented function looks like this (each line preceded with "--" to be saf
 
 If any of those lines is **changed or removed** the file cannot safely be split into its parts again!!!
 
-**Detailed Working**
+### Include Commands
 
 * **Get/Read of a merged script**: The retrieved scripts are scanned for module parts and automatically split, and the modules and the core part are compared with the saved data. If there is a mismatch (or the modules do not exist) a dialog asks to overwrite the saved data or to save them in a folder, which can be specified in an open folder dialog. Each module, the core file and the combined file (`<script name>_Merged.<guid>.lua`) is saved.
 * **Save & Play/Write of a script with "include"**: Before sending/writing to TTS any file requested by an "include" is inserted. This is done silently and does not show in the editor. If a file cannot be found, a dialog is showing what was not found and nothing is pushed/written to TTS.
@@ -262,7 +262,9 @@ In the **script folder**:
 
 # Communication with TTS
 
-Also see **TTS Console Commands**.
+Also see [TTS Console Commands](#tts-console-commands).
+
+## Listener
 
 TTS answers on its own connection to port 39998, so the package has to listen there to receive the scripts of a Get, print output, Lua errors; it sends to port 39999. Both can be changed with the settings "listen_port" and "send_port" in case TTS changes them in the future. A separate python process (thread) within Sublime is used for this and has the following modes:
 * `"on_demand"`: Started for a Get, Push or Execute. It stops `listener_grace_seconds` afterwards, or at once when 0 (the answer to a Get is always waited for, so it can be checked if the upload was successful).
@@ -271,13 +273,13 @@ TTS answers on its own connection to port 39998, so the package has to listen th
 
 Note: Only one program can listen on that port: with another TTS editor tool running, the panel reports that the port is taken and nothing can be received until that tool is closed and the listener restarted.
 
-**In-Game Scripting Editor**
+## In-Game Scripting Editor
 
 When opening the scripting editor for an object in TTS (right-click menu > Scripting > Scripting Editor) it will not open the TTS scripting editor, if its connection port is in use. Instead, it automatically sends out the script to the listener. The package handles this and receives the script and opens it in Sublime. If the object did not have a script so far, an empty tab is opened. Upon saving the correct file name is already suggested and should not be changed.
 
-**TTS Output**
+## TTS Console
 
-Everything TTS reports goes to the TTS output panel, a section at the bottom of the Sublime Text window. In order for this to work the **listener** needs to run. Open it with "Tools > Tabletop Simulator > Show TTS Console". Output from TTS arrives only while the listener is running (see "Listener"). Escape closes it.
+Everything TTS reports goes to the TTS console (output panel), a section at the bottom of the Sublime Text window. In order for this to work the **listener** needs to run. Open it with **Tools > Tabletop Simulator > Show TTS Console**. Output from TTS arrives only while the listener is running (see [Listener](#listener)). Escape closes it.
 
 Each line is `[hh:mm:ss] TAG    text`. The tags:
 * `PULL`: Scripts requested
@@ -294,11 +296,11 @@ Each line is `[hh:mm:ss] TAG    text`. The tags:
 * `LUAERR`: a Lua error reported by TTS, with the object's GUID; the line ends with `-> file:line` - F4 or a double-click opens the file at that line, include files included
 * `INFO`, `WARN`, `ERR`: The package's own statuses (`ERR` means TTS could not be reached or the listener's port is taken).
 
-If the panel is disabled Lua errors reported by TTS come up in a dialog instead, so they are not missed.
+If the panel is disabled, Lua errors reported by TTS come up in a dialog instead, so they are not missed.
 
 Messages listed in `panel_quiet_messages` (by tag, default `["saved"]`) are written to the panel but never bring it to the front (e.g. this prevents the panel from popping up every few minutes when TTS auto-saves).
 
-**Log File**
+## Log File
 
 If enabled (setting `"log"`) the same lines as above are appended to `<log_folder>\log.txt` (relative to the project file). Therefore the listener must run for this too (setting `listener`). The maximum file size can be defined (`log_max_kb`). If this limit is reached the file is renamed to `log.1.txt` and a new log file is created. The API file interface (below) needs the log for its answers and turns it on regardless of the setting.
 
