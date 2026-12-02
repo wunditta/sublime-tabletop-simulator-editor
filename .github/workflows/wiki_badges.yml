@@ -30,4 +30,4 @@ jobs:
         with:
           path: docs                               # folder with the pages (default)
           # badges: .github/wiki_badges              # folder with all files for this function, remove this line to disable badges
-          force: ${{ inputs.force || false }}      # from the manual trigger; false on a push
+          force: ${{ inputs.force || true }}      # from the manual trigger; false on a push
